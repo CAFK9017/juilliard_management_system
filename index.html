@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juilliard Academy - School Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="icon" href="assets/JA.png" type="image/png">
+</head>
+<body data-theme="light">
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <div class="login-logo">
+        <img src="assets/JA.png" alt="Juilliard Academy Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-fallback" style="display:none;">JA</div>
+      </div>
+      <div class="login-title">
+        <h1>JUILLIARD ACADEMY</h1>
+        <p>EXPLORE • DISCOVER • SPARKLE</p>
+      </div>
+      <div class="login-subtitle">
+        <h2>Welcome Back</h2>
+        <p>Sign in to your account</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input type="text" id="login-username" class="form-input" placeholder="Enter your username" required autocomplete="username">
+          <div class="form-error" id="login-username-error">Please enter your username</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+            <button type="button" class="toggle-password" onclick="togglePasswordVisibility()">👁</button>
+          </div>
+          <div class="form-error" id="login-password-error">Please enter your password</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Sign In</button>
+      </form>
+      <div class="demo-accounts">
+        <h4>Demo Accounts</h4>
+        <div class="demo-account-grid">
+          <button class="demo-account-btn" onclick="fillDemo('admin')">
+            <span class="role">Administrator</span>
+            <span class="creds">admin / admin123</span>
+          </button>
+          <button class="demo-account-btn" onclick="fillDemo('principal')">
+            <span class="role">Principal</span>
+            <span class="creds">principal / principal123</span>
+          </button>
+          <button class="demo-account-btn" onclick="fillDemo('teacher')">
+            <span class="role">Teacher</span>
+            <span class="creds">teacher / teacher123</span>
+          </button>
+          <button class="demo-account-btn" onclick="fillDemo('student')">
+            <span class="role">Student</span>
+            <span class="creds">student / student123</span>
+          </button>
+          <button class="demo-account-btn" onclick="fillDemo('parent')">
+            <span class="role">Parent</span>
+            <span class="creds">parent / parent123</span>
+          </button>
+          <button class="demo-account-btn" onclick="fillDemo('finance')">
+            <span class="role">Finance Officer</span>
+            <span class="creds">finance / finance123</span>
+          </button>
+          <button class="demo-account-btn" onclick="fillDemo('librarian')">
+            <span class="role">Librarian</span>
+            <span class="creds">librarian / librarian123</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app-container" class="app-container hidden">
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/JA.png" alt="Juilliard Academy Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="logo-fallback" style="display:none; width:36px; height:36px; border-radius:8px; background:var(--ja-red); color:white; align-items:center; justify-content:center; font-weight:800; font-size:14px;">JA</div>
+        <div class="brand-text">
+          <h2>Juilliard Academy</h2>
+          <span>Explore • Discover • Sparkle</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-user" onclick="toggleUserDropdown()">
+          <div class="sidebar-user-avatar" id="sidebar-avatar">A</div>
+          <div class="sidebar-user-info">
+            <div class="name" id="sidebar-name">Admin User</div>
+            <div class="role" id="sidebar-role">Administrator</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+          <div class="topbar-title">
+            <h1 id="page-title">Dashboard</h1>
+            <div class="breadcrumb" id="breadcrumb"></div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="global-search" placeholder="Search students, teachers, payments..." autocomplete="off">
+            <div class="search-results-dropdown" id="search-results"></div>
+          </div>
+          <button class="topbar-icon-btn" onclick="UI.openNotificationPanel()" aria-label="Notifications">
+            🔔
+            <span class="badge-count notification-badge" style="display:none;">0</span>
+          </button>
+          <div class="topbar-user" onclick="toggleUserDropdown()">
+            <div class="topbar-user-avatar" id="topbar-avatar">A</div>
+            <div class="topbar-user-info">
+              <div class="name" id="topbar-name">Admin User</div>
+              <div class="role" id="topbar-role">Administrator</div>
+            </div>
+          </div>
+          <div class="topbar-dropdown" id="topbar-dropdown">
+            <a href="#profile">👤 Profile</a>
+            <a href="#settings">⚙️ Settings</a>
+            <button onclick="handleLogout()">🚪 Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Notification Panel -->
+      <div class="notification-panel" id="notification-panel">
+        <div class="notification-panel-header">
+          <h3>Notifications</h3>
+          <button class="btn btn-sm btn-secondary" onclick="Notifications.markAllRead()">Mark All Read</button>
+        </div>
+        <div class="notification-list" id="notification-list"></div>
+      </div>
+
+      <!-- Page Content -->
+      <main class="page-content" id="page-content"></main>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/students.js"></script>
+  <script src="js/teachers.js"></script>
+  <script src="js/parents.js"></script>
+  <script src="js/academics.js"></script>
+  <script src="js/attendance.js"></script>
+  <script src="js/results.js"></script>
+  <script src="js/assignments.js"></script>
+  <script src="js/timetable.js"></script>
+  <script src="js/exams.js"></script>
+  <script src="js/admissions.js"></script>
+  <script src="js/finance.js"></script>
+  <script src="js/library.js"></script>
+  <script src="js/announcements.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
